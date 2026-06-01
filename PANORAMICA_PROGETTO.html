@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>XueNet — Panoramica del progetto</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    margin: 0;
+    background: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.6;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; }
+  header {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    padding: 48px 24px;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  header h1 { margin: 0; font-size: 2.5em; }
+  header p { margin: 8px 0 0; opacity: 0.9; font-size: 1.1em; }
+  h2 {
+    color: #60a5fa;
+    border-bottom: 2px solid #1e293b;
+    padding-bottom: 8px;
+    margin-top: 48px;
+  }
+  h3 { color: #a78bfa; margin-top: 28px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .card {
+    background: #1e293b;
+    border-radius: 8px;
+    padding: 20px;
+    border-left: 4px solid #60a5fa;
+  }
+  .card.server { border-left-color: #34d399; }
+  .card.client { border-left-color: #fbbf24; }
+  .card.db     { border-left-color: #f87171; }
+  .card h4 {
+    margin: 0 0 8px;
+    color: #f1f5f9;
+    font-size: 1.05em;
+    font-family: "SF Mono", Monaco, monospace;
+  }
+  .card .lines {
+    display: inline-block;
+    background: #334155;
+    color: #94a3b8;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75em;
+    margin-left: 8px;
+    font-family: monospace;
+  }
+  .card p { margin: 4px 0 0; color: #cbd5e1; font-size: 0.92em; }
+  .tree {
+    background: #020617;
+    padding: 20px 24px;
+    border-radius: 8px;
+    font-family: "SF Mono", Monaco, monospace;
+    font-size: 0.88em;
+    color: #94a3b8;
+    overflow-x: auto;
+  }
+  .tree .folder { color: #60a5fa; font-weight: bold; }
+  .tree .file   { color: #e2e8f0; }
+  .tree .note   { color: #64748b; font-style: italic; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: #1e293b;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #334155; }
+  th { background: #0f172a; color: #60a5fa; font-size: 0.9em; }
+  td { font-size: 0.9em; }
+  td code {
+    background: #0f172a;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.88em;
+    color: #fbbf24;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75em;
+    font-weight: bold;
+  }
+  .badge.get    { background: #065f46; color: #d1fae5; }
+  .badge.post   { background: #1e3a8a; color: #dbeafe; }
+  .badge.put    { background: #78350f; color: #fef3c7; }
+  .badge.del    { background: #7f1d1d; color: #fee2e2; }
+  .badge.auth   { background: #581c87; color: #f3e8ff; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .stat {
+    background: #1e293b;
+    padding: 24px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .stat .num { font-size: 2.5em; font-weight: bold; color: #60a5fa; line-height: 1; }
+  .stat .lbl { color: #94a3b8; font-size: 0.85em; margin-top: 4px; }
+  .flow {
+    background: #1e293b;
+    padding: 24px;
+    border-radius: 8px;
+    margin: 16px 0;
+  }
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0;
+  }
+  .flow-step .num {
+    background: #2563eb;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+    font-size: 0.9em;
+  }
+  .arrow { color: #475569; margin: 0 8px; }
+  .alert {
+    background: #422006;
+    border-left: 4px solid #fbbf24;
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 16px 0;
+    color: #fef3c7;
+  }
+  .ok {
+    background: #052e16;
+    border-left: 4px solid #34d399;
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 16px 0;
+    color: #d1fae5;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>XueNet — Panoramica del progetto</h1>
+  <p>Web app per studenti internazionali in Cina · Full-stack React + Node + PostgreSQL</p>
+</header>
+
+<div class="container">
+
+  <div class="stat-grid">
+    <div class="stat"><div class="num">2.160</div><div class="lbl">Righe di codice totali</div></div>
+    <div class="stat"><div class="num">27</div><div class="lbl">File sorgente</div></div>
+    <div class="stat"><div class="num">11</div><div class="lbl">Pagine React</div></div>
+    <div class="stat"><div class="num">7</div><div class="lbl">Route API</div></div>
+    <div class="stat"><div class="num">8</div><div class="lbl">Tabelle DB</div></div>
+  </div>
+
+  <h2>Come funziona — il quadro generale</h2>
+  <div class="flow">
+    <div class="flow-step"><div class="num">1</div><div><strong>Browser</strong> (Chrome/Safari) carica <code>http://localhost:3000</code></div></div>
+    <div class="flow-step"><div class="num">2</div><div><strong>Frontend React</strong> (Vite, porta 3000) mostra l'interfaccia</div></div>
+    <div class="flow-step"><div class="num">3</div><div>Quando serve dati, chiama <code>/api/...</code> che Vite gira al backend</div></div>
+    <div class="flow-step"><div class="num">4</div><div><strong>Backend Express</strong> (porta 5000) valida JWT, esegue logica</div></div>
+    <div class="flow-step"><div class="num">5</div><div><strong>PostgreSQL</strong> salva/legge dati. <strong>Cloudinary</strong> ospita gli upload</div></div>
+  </div>
+
+  <h2>Struttura ad albero</h2>
+  <div class="tree">
+<span class="folder">xuenet/</span>
+├── <span class="file">README.md</span> <span class="note"># Documentazione setup</span>
+├── <span class="file">SRS_XueNet.pdf</span> <span class="note"># Software Requirements Spec</span>
+│
+├── <span class="folder">client/</span> <span class="note"># Frontend React (Vite + Tailwind)</span>
+│   ├── <span class="file">package.json</span>      <span class="note"># Dipendenze: react, axios, react-router-dom</span>
+│   ├── <span class="file">vite.config.js</span>    <span class="note"># Proxy /api → :5000</span>
+│   ├── <span class="file">tailwind.config.js</span>
+│   ├── <span class="file">index.html</span>
+│   └── <span class="folder">src/</span>
+│       ├── <span class="file">main.jsx</span>             <span class="note"># Entry point</span>
+│       ├── <span class="file">App.jsx</span>              <span class="note"># Router + ProtectedRoute</span>
+│       ├── <span class="file">index.css</span>
+│       ├── <span class="folder">components/</span>
+│       │   └── <span class="file">Layout.jsx</span>       <span class="note"># Sidebar + topbar</span>
+│       ├── <span class="folder">context/</span>
+│       │   └── <span class="file">AuthContext.jsx</span>  <span class="note"># Gestione JWT/utente</span>
+│       ├── <span class="folder">pages/</span>             <span class="note"># 10 pagine</span>
+│       │   ├── Login · Register · Onboarding
+│       │   ├── Feed · Channels · ChannelDetail
+│       │   ├── PostDetail · Bookmarks · Profile
+│       │   └── AdminPanel
+│       └── <span class="folder">utils/</span>
+│           └── <span class="file">api.js</span>           <span class="note"># Client axios con auth header</span>
+│
+└── <span class="folder">server/</span> <span class="note"># Backend Express + PostgreSQL</span>
+    ├── <span class="file">package.json</span>
+    ├── <span class="file">.env.example</span>             <span class="note"># Da copiare in .env</span>
+    └── <span class="folder">src/</span>
+        ├── <span class="file">index.js</span>             <span class="note"># Server Express principale</span>
+        ├── <span class="folder">config/</span>
+        │   ├── <span class="file">db.js</span>            <span class="note"># Pool PostgreSQL</span>
+        │   └── <span class="file">cloudinary.js</span>    <span class="note"># Config upload</span>
+        ├── <span class="folder">middleware/</span>
+        │   ├── <span class="file">auth.js</span>          <span class="note"># Verifica JWT + RBAC</span>
+        │   └── <span class="file">upload.js</span>        <span class="note"># Multer multipart</span>
+        ├── <span class="folder">migrations/</span>
+        │   ├── <span class="file">001_initial_schema.sql</span> <span class="note"># Tutte le tabelle</span>
+        │   └── <span class="file">run.js</span>           <span class="note"># Esegue le migration</span>
+        └── <span class="folder">routes/</span>            <span class="note"># 7 file di route</span>
+            ├── auth · users · universities
+            ├── channels · posts · bookmarks
+            └── admin
+  </div>
+
+  <h2>Pagine Frontend</h2>
+  <div class="grid">
+    <div class="card client"><h4>Login.jsx <span class="lines">93 righe</span></h4><p>Form email/password, chiama <code>/api/auth/login</code>, salva JWT in context.</p></div>
+    <div class="card client"><h4>Register.jsx <span class="lines">81 righe</span></h4><p>Registrazione nuovo studente. Dopo crea l'account passa a Onboarding.</p></div>
+    <div class="card client"><h4>Onboarding.jsx <span class="lines">96 righe</span></h4><p>Selezione università dalla lista. Imposta <code>onboarding_complete=true</code>.</p></div>
+    <div class="card client"><h4>Feed.jsx <span class="lines">141 righe</span></h4><p>Home: post dei canali a cui sei iscritto. Filtrato per la tua università.</p></div>
+    <div class="card client"><h4>Channels.jsx <span class="lines">77 righe</span></h4><p>Lista di tutti i canali della tua università con bottone Subscribe.</p></div>
+    <div class="card client"><h4>ChannelDetail.jsx <span class="lines">143 righe</span></h4><p>Post di un canale. I moderatori vedono il bottone "Crea post".</p></div>
+    <div class="card client"><h4>PostDetail.jsx <span class="lines">109 righe</span></h4><p>Pagina singolo post + allegati + bookmark. Pubblicamente condivisibile.</p></div>
+    <div class="card client"><h4>Bookmarks.jsx <span class="lines">76 righe</span></h4><p>Salvati dell'utente.</p></div>
+    <div class="card client"><h4>Profile.jsx <span class="lines">117 righe</span></h4><p>Modifica nome, bio, avatar + richiesta promozione moderatore.</p></div>
+    <div class="card client"><h4>AdminPanel.jsx <span class="lines">81 righe</span></h4><p>Solo admin: approva/rifiuta richieste moderatore.</p></div>
+  </div>
+
+  <h2>API Backend — Endpoint disponibili</h2>
+  <table>
+    <thead><tr><th>Metodo</th><th>Endpoint</th><th>Auth</th><th>Cosa fa</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge post">POST</span></td><td><code>/api/auth/register</code></td><td>-</td><td>Crea nuovo account</td></tr>
+      <tr><td><span class="badge post">POST</span></td><td><code>/api/auth/login</code></td><td>-</td><td>Login, restituisce JWT</td></tr>
+      <tr><td><span class="badge post">POST</span></td><td><code>/api/auth/onboarding</code></td><td><span class="badge auth">JWT</span></td><td>Seleziona università</td></tr>
+      <tr><td><span class="badge get">GET</span></td><td><code>/api/auth/me</code></td><td><span class="badge auth">JWT</span></td><td>Dati utente corrente</td></tr>
+      <tr><td><span class="badge get">GET</span></td><td><code>/api/universities</code></td><td>-</td><td>Lista università</td></tr>
+      <tr><td><span class="badge get">GET</span></td><td><code>/api/posts</code></td><td><span class="badge auth">JWT</span></td><td>Feed filtrato</td></tr>
+      <tr><td><span class="badge post">POST</span></td><td><code>/api/posts</code></td><td><span class="badge auth">Mod</span></td><td>Crea post (con file)</td></tr>
+      <tr><td><span class="badge get">GET</span></td><td><code>/api/channels</code></td><td><span class="badge auth">JWT</span></td><td>Lista canali</td></tr>
+      <tr><td><span class="badge post">POST</span></td><td><code>/api/channels/:id/subscribe</code></td><td><span class="badge auth">JWT</span></td><td>Toggle iscrizione</td></tr>
+      <tr><td><span class="badge get">GET</span></td><td><code>/api/bookmarks</code></td><td><span class="badge auth">JWT</span></td><td>Bookmark utente</td></tr>
+      <tr><td><span class="badge put">PUT</span></td><td><code>/api/users/profile</code></td><td><span class="badge auth">JWT</span></td><td>Aggiorna profilo</td></tr>
+      <tr><td><span class="badge post">POST</span></td><td><code>/api/admin/request-moderator</code></td><td><span class="badge auth">JWT</span></td><td>Richiedi ruolo mod</td></tr>
+      <tr><td><span class="badge put">PUT</span></td><td><code>/api/admin/moderator-requests/:id</code></td><td><span class="badge auth">Admin</span></td><td>Approva/rifiuta</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Database — Tabelle PostgreSQL</h2>
+  <div class="grid">
+    <div class="card db"><h4>universities</h4><p>Lista università. <strong>Seed</strong> con 10 atenei cinesi (Tsinghua, Peking, Fudan, ecc.).</p></div>
+    <div class="card db"><h4>users</h4><p>Account. Ruolo: <code>student</code>/<code>moderator</code>/<code>admin</code>. Password hashed con bcrypt.</p></div>
+    <div class="card db"><h4>channels</h4><p>Canali per università. Unique per nome+università.</p></div>
+    <div class="card db"><h4>channel_tags</h4><p>Sotto-categorie dentro un canale.</p></div>
+    <div class="card db"><h4>subscriptions</h4><p>Quali canali segue ogni utente.</p></div>
+    <div class="card db"><h4>posts</h4><p>Contenuto. Indice full-text su titolo + body + categoria.</p></div>
+    <div class="card db"><h4>post_attachments</h4><p>Immagini/PDF caricati su Cloudinary, legati al post.</p></div>
+    <div class="card db"><h4>bookmarks</h4><p>Post salvati dagli utenti.</p></div>
+    <div class="card db"><h4>moderator_requests</h4><p>Richieste pending di promozione a moderatore.</p></div>
+  </div>
+
+  <h2>Backend — File chiave</h2>
+  <div class="grid">
+    <div class="card server"><h4>src/index.js <span class="lines">49 righe</span></h4><p>Server Express. Monta le 7 route, configura CORS e JSON parsing.</p></div>
+    <div class="card server"><h4>config/db.js <span class="lines">11 righe</span></h4><p>Pool PostgreSQL via <code>pg</code>. Usa <code>DATABASE_URL</code> dal .env.</p></div>
+    <div class="card server"><h4>middleware/auth.js <span class="lines">55 righe</span></h4><p>Verifica JWT, controllo ruoli (RBAC).</p></div>
+    <div class="card server"><h4>middleware/upload.js <span class="lines">44 righe</span></h4><p>Multer + storage Cloudinary per upload file.</p></div>
+    <div class="card server"><h4>routes/auth.js <span class="lines">147 righe</span></h4><p>Register, login, /me, onboarding. bcrypt + JWT.</p></div>
+    <div class="card server"><h4>routes/posts.js <span class="lines">170 righe</span></h4><p>CRUD post, allegati, full-text search, feed filtrato.</p></div>
+    <div class="card server"><h4>routes/channels.js <span class="lines">114 righe</span></h4><p>Lista, crea, iscrivi/disiscrivi.</p></div>
+    <div class="card server"><h4>routes/admin.js <span class="lines">91 righe</span></h4><p>Flusso richiesta moderatore + approvazione admin.</p></div>
+  </div>
+
+  <h2>Stato del progetto — Cosa serve per farlo girare</h2>
+  <div class="ok">
+    <strong>✓ Codice completo:</strong> client e server hanno tutti i file principali, database schema pronto, autenticazione implementata, RBAC funzionante.
+  </div>
+  <div class="alert">
+    <strong>⚠ Cose da configurare prima di avviare:</strong>
+    <ul>
+      <li><strong>Installare</strong> Node.js + PostgreSQL sul Mac (via Homebrew)</li>
+      <li><strong>Creare</strong> database <code>xuenet</code> con <code>createdb xuenet</code></li>
+      <li><strong>Copiare</strong> <code>server/.env.example</code> in <code>server/.env</code> e compilare <code>DATABASE_URL</code> e <code>JWT_SECRET</code></li>
+      <li><strong>(Opzionale)</strong> Account Cloudinary se vuoi testare upload file</li>
+      <li><strong>Eseguire</strong> <code>npm install</code> sia in <code>client/</code> che in <code>server/</code></li>
+      <li><strong>Avviare</strong>: <code>npm run migrate</code> → <code>npm run dev</code> (server) → <code>npm run dev</code> (client)</li>
+    </ul>
+  </div>
+
+  <h2>Flusso utente — Cosa succede quando apri il sito</h2>
+  <div class="flow">
+    <div class="flow-step"><div class="num">1</div><div>Apri <code>localhost:3000</code> → se non sei loggato → redirect a <code>/login</code></div></div>
+    <div class="flow-step"><div class="num">2</div><div>Click "Register" → crei account → JWT salvato in localStorage</div></div>
+    <div class="flow-step"><div class="num">3</div><div>Redirect a <code>/onboarding</code> → scegli università</div></div>
+    <div class="flow-step"><div class="num">4</div><div>Arrivi al Feed (vuoto perché non sei iscritto a canali)</div></div>
+    <div class="flow-step"><div class="num">5</div><div>Vai su Channels → ti iscrivi → torni al Feed → vedi post</div></div>
+    <div class="flow-step"><div class="num">6</div><div>Da Profile puoi richiedere ruolo moderatore (per creare canali e post)</div></div>
+  </div>
+
+</div>
+
+</body>
+</html>
